@@ -24,3 +24,19 @@ def test_criar_paciente_erro_validacao():
         "nivel_sintoma": 3 
     })
     assert response.status_code == 400
+
+def test_fluxo_integracao_completo():
+    client.post("/pacientes/", json={
+        "nome": "Carlos Emergência",
+        "sintomas": "Corte profundo no braço",
+        "nivel_sintoma": 2
+    })
+    
+    response = client.get("/pacientes/")
+    data = response.json()
+    
+    assert response.status_code == 200
+    assert len(data) == 1
+    assert data[0]["nome"] == "Carlos Emergência"
+    assert data[0]["nivel_sintoma"] == 2
+    
